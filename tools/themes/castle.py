@@ -7,7 +7,7 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _shared as S  # noqa: E402
@@ -125,21 +125,6 @@ def icon(G, fa, name, cp, fill, hot):
     alpha = np.maximum(alpha, body)
     im = Image.fromarray(np.dstack([np.clip(rgb, 0, 255), alpha * 255]).astype(np.uint8), "RGBA")
     return im.resize((n, n), Image.LANCZOS)
-
-
-def hit(G):
-    """Four short gold arms on the diagonals, outlined and dropped like the lettering."""
-    k = 8
-    N = G.HIT * k
-    m = Image.new("L", (N, N), 0)
-    d = ImageDraw.Draw(m)
-    c = N / 2
-    for sx, sy in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
-        d.line([(c + sx * 6 * k, c + sy * 6 * k), (c + sx * 14 * k, c + sy * 14 * k)], fill=255, width=3 * k)
-    img = S.paint(m, (255, 244, 150), (240, 170, 30), EDGE, SHADOW, 1.2 * k, 1.6 * k)
-    out = Image.new("RGBA", (N, N), (0, 0, 0, 0))
-    out.alpha_composite(img, ((N - img.width) // 2, (N - img.height) // 2))
-    return out.resize((G.HIT, G.HIT), Image.LANCZOS)
 
 
 # Plates: a marbled red field inside a dark frame with a bevel, light on the upper left, dark on the lower right.

@@ -125,22 +125,6 @@ def icon(G, fa, name, cp, fill, hot):
     return out.resize((n, n), Image.LANCZOS)
 
 
-def hit(G):
-    """Four corner brackets, a terminal menu's cursor."""
-    k = 8
-    N = G.HIT * k
-    m = Image.new("L", (N, N), 0)
-    d = ImageDraw.Draw(m)
-    r, arm, w = 12 * k, 5 * k, 2 * k
-    c = N // 2
-    for sx, sy in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
-        x, y = c + sx * r, c + sy * r
-        d.line([(x, y), (x - sx * arm, y)], fill=255, width=w)
-        d.line([(x, y), (x, y - sy * arm)], fill=255, width=w)
-    img = lit(m, TONES["normal"][0], TONES["normal"][1])
-    return S.centered(img, max(N, img.width, img.height)).resize((G.HIT, G.HIT), Image.LANCZOS)
-
-
 # Plates: translucent navy, a hairline border, and brighter ticks at the corners.
 
 NAVY = np.array([12, 20, 38], float)

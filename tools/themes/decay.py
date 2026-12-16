@@ -128,26 +128,6 @@ def icon(G, fa, name, cp, fill, hot):
     return S.centered(im.resize((min(im.width, N), min(im.height, N)), Image.LANCZOS), N).resize((n, n), Image.LANCZOS)
 
 
-def hit(G):
-    """Four dotted arms, as the thin dotted bars of Total Chaos's HUD."""
-    k = 8
-    N = G.HIT * k
-    m = Image.new("L", (N, N), 0)
-    d = ImageDraw.Draw(m)
-    c = N / 2
-    for sx, sy in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
-        for step in range(6, 15, 2):
-            x, y = c + sx * step * k, c + sy * step * k
-            d.ellipse([x - 1.1 * k, y - 1.1 * k, x + 1.1 * k, y + 1.1 * k], fill=255)
-    halo = m.filter(ImageFilter.GaussianBlur(1.6 * k))
-    a = np.asarray(m).astype(float) / 255
-    hl = np.clip(np.asarray(halo).astype(float) / 255 * 1.6, 0, 1) * 0.7
-    rgb = HALO[None, None] * np.ones((N, N, 1))
-    rgb = rgb * (1 - a[..., None]) + np.array([236, 226, 204], float)[None, None] * a[..., None]
-    im = Image.fromarray(np.dstack([rgb, np.maximum(a, hl) * 255]).astype(np.uint8), "RGBA")
-    return im.resize((G.HIT, G.HIT), Image.LANCZOS)
-
-
 # Plates: dark rust glass, darker toward the edge, with a faint bone line inside the border.
 
 RUST = np.array([34, 18, 13], float)

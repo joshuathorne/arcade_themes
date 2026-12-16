@@ -3,12 +3,11 @@ names, with helpers from ../../../pda_themes/tools (make_grimoire: blur, light, 
 meat, steel, streaks; make_fonts: letters), which this module only reads and writes no bytecode beside.
 
 Words: a mask painted in relief, ringed, shadowed and fitted to a band. Glyphs: a face cut onto the 65-pixel band,
-painted, then brought down to final pixels with its luminance weighted by coverage. Icons, the hitmarker and plates:
+painted, then brought down to final pixels with its luminance weighted by coverage. Icons and plates:
 height fields lit from the upper left. Each image draws from a generator seeded by its set and name, so a rerun writes
 the same pixels. Not a renderer: theme_plugin.py skips files that start with "_".
 """
 import io
-import math
 import os
 import sys
 import zlib
@@ -228,9 +227,7 @@ def glyph(lump, font, ch, grow, pad, paint):
     return L, A
 
 
-# Icons, hitmarker and plates
-
-HIT_K = 8             # hitmarker supersample
+# Icons and plates
 
 
 def seed(*tag):
@@ -255,25 +252,6 @@ def glow_under(im, sd_px, col, reach, strength):
     halo = solid(np.broadcast_to(np.array(col, float), sd_px.shape + (3,)), a)
     halo.alpha_composite(im)
     return halo
-
-
-def arms_frame(hit, k):
-    """Per-pixel (along, across) coordinates of the four diagonal arms of a `hit`-pixel hitmarker, final pixels, at
-    supersample k."""
-    N = hit * k
-    yy, xx = (np.mgrid[0:N, 0:N] + 0.5) / k
-    px, py = xx - hit / 2, yy - hit / 2
-    for sx, sy in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
-        ux, uy = sx / math.sqrt(2), sy / math.sqrt(2)
-        u = px * ux + py * uy
-        v = px * -uy + py * ux
-        yield sx, sy, u, v
-
-
-def disc(r):
-    ri = int(math.ceil(r))
-    yy, xx = np.mgrid[-ri:ri + 1, -ri:ri + 1]
-    return (xx * xx + yy * yy) <= r * r + 0.5
 
 
 def edges(w, h, R=0.0):

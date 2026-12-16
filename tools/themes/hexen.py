@@ -1,7 +1,7 @@
 """GRIMOIRE, for Hexen and Heretic, after the PDA's GRIMOIRE theme: stone carving. Callouts and comic words in
 Manufacturing Consent's small letters, cut in stone and lit from the upper left, with grain, pits, a dark lip and a
 shadow, one "!"; the HUD face Texturina at Grimoire's GRIMTEXT weight, cut in light relief; icons as enamel in raised
-gilt-bronze cells; a hitmarker of four bone-silver daggers; plates of carved stone with a gilt groove and iron-bossed
+gilt-bronze cells; plates of carved stone with a gilt groove and iron-bossed
 corner blocks cut with runes. Drawn from Manufacturing Consent and Texturina (SIL OFL 1.1, fetch_fonts.py) with the
 helpers in _relief.py. Hooks: joshs_arcade_doom/tools/theme_plugin.py.
 """
@@ -11,7 +11,6 @@ import sys
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-from scipy import ndimage
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _relief as R  # noqa: E402
@@ -137,30 +136,6 @@ def icon(G, fa, name, cp, fill, hot):
         im = R.glow_under(im, sd + RW + OL, c, 2.0, 0.55)
     im = im.resize((n, n), Image.LANCZOS)
     return GR.shadow(im, (1, 1), 1.0, 0.6)
-
-
-def hit(G):
-    """Four bone-silver daggers, points in, each cut as a V and crossed near its pommel; dark lip and shadow."""
-    R.seed("hexen", "HITMARKR")
-    k = R.HIT_K
-    N = G.HIT * k
-    R0, R1, RC = 5.6, 21.0, 17.2
-    hgt = np.full((N, N), -9.0)
-    for sx, sy, u, v in R.arms_frame(G.HIT, k):
-        s = np.clip((u - R0) / (R1 - R0), 0, 1)
-        hw = (0.22 + 0.95 * s ** 0.8) * np.clip((R1 + 0.2 - u) / 1.8, 0, 1)
-        blade = np.where((u > R0 - 0.3) & (u < R1 + 0.2), hw - abs(v), -9)
-        bar = np.where(abs(v) < 2.9, 0.62 - abs(u - RC), -9)
-        hgt = np.maximum(hgt, np.maximum(blade, bar))
-    m = np.clip(hgt * k + 0.5, 0, 1)
-    li, sp = GR.light(np.clip(hgt, 0, None) * k * 0.95, 1.0, 0.34)
-    bone = np.array([206, 196, 170.0])
-    grain = 1 + GR.noise(N, N, 1.5 * k, 2) * 0.06
-    rgb = bone[None, None] * (li * grain)[..., None] + (sp * 120)[..., None]
-    lip = ndimage.grey_dilation(m, footprint=R.disc(1.0 * k))
-    body = R.solid(R.mix(np.broadcast_to(np.array([18, 12, 8.0]), (N, N, 3)), rgb, m), lip * 255)
-    body = body.resize((G.HIT, G.HIT), Image.LANCZOS)
-    return GR.shadow(body, (1, 1), 0.8, 0.7)
 
 
 RUNES = [

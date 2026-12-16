@@ -2,7 +2,7 @@
 drawn with a pen from pda_themes' make_fonts.letters() plus "!" and "-", in gore paint darker towards the foot with a
 lit edge and wear, runs dripping off stems and corners into blood, a dark outline and a shadow, "!!"; the HUD face
 Voltaire, thickened, wet and worn, some stems running below the baseline; icons as wet tissue in a rim of clotted
-blood; a hitmarker of four curved knife slashes; plates of an old brass pipe round a rusted steel lip, meat and a blood
+blood; plates of an old brass pipe round a rusted steel lip, meat and a blood
 gutter. Drawn from Voltaire (SIL OFL 1.1, fetch_fonts.py) with the helpers in _relief.py. Hooks:
 joshs_arcade_doom/tools/theme_plugin.py.
 """
@@ -12,7 +12,6 @@ import sys
 
 import numpy as np
 from PIL import Image, ImageDraw
-from scipy import ndimage
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _relief as R  # noqa: E402
@@ -265,46 +264,6 @@ def icon(G, fa, name, cp, fill, hot):
         im = R.glow_under(im, sd + rim, c, 2.0, 0.5)
     im = im.resize((n, n), Image.LANCZOS)
     return GR.shadow(im, (1, 1), 1.0, 0.55)
-
-
-def hit(G):
-    """Four curved knife slashes of wet blood, points in, drops flung off their outer ends; dark lip and shadow."""
-    rng = R.seed("bloom", "HITMARKR")
-    k = R.HIT_K
-    N = G.HIT * k
-    R0, R1 = 5.8, 21.5
-    shape = np.zeros((N, N))
-    hgt = np.zeros((N, N))
-    for sx, sy, u, v in R.arms_frame(G.HIT, k):
-        s = np.clip((u - R0) / (R1 - R0), 0, 1)
-        bend = 1.9 * s ** 2
-        hw = 2.1 * s ** 0.5 * (1 - s) ** 0.3
-        d = hw - abs(v - bend)
-        inside = (u > R0) & (u < R1)
-        shape = np.maximum(shape, np.where(inside, np.clip(d * k + 0.5, 0, 1), 0))
-        hgt = np.maximum(hgt, np.where(inside, np.clip(d, 0, None), 0))
-    drops = Image.new("L", (N, N), 0)
-    dd = ImageDraw.Draw(drops)
-    for sx, sy in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
-        for _ in range(3):
-            r = R1 - 2.5 + rng.random() * 4.0
-            side = 2.6 + rng.random() * 2.2
-            ang = math.atan2(sy, sx) + (side / r) * (1 if rng.random() < 0.5 else -1)
-            x, y = G.HIT / 2 + r * math.cos(ang), G.HIT / 2 + r * math.sin(ang)
-            q = 0.45 + rng.random() * 0.45
-            if 1.5 < x < G.HIT - 1.5 and 1.5 < y < G.HIT - 1.5:
-                dd.ellipse([(x - q) * k, (y - q) * k, (x + q) * k, (y + q) * k], fill=255)
-    dm = np.asarray(drops).astype(float) / 255
-    shape = np.maximum(shape, dm)
-    hgt = hgt + GR.blur(dm * 255, 0.4 * k) / 255 * 0.5
-    li, sp = GR.light(hgt * k * 0.9, 1.0, 0.30)
-    thick = np.clip(hgt / 1.2, 0, 1)
-    gore = np.array([176, 14, 9.0]) * (1 - thick)[..., None] + np.array([104, 3, 4.0]) * thick[..., None]
-    rgb = gore * np.clip(li, 0.4, 1.4)[..., None] + (sp * 210)[..., None] * np.array([1.0, 0.74, 0.7])
-    lip = ndimage.grey_dilation(shape, footprint=R.disc(0.75 * k))
-    body = R.solid(R.mix(np.broadcast_to(np.array([24, 2, 2.0]), (N, N, 3)), rgb, shape), lip * 255)
-    body = body.resize((G.HIT, G.HIT), Image.LANCZOS)
-    return GR.shadow(body, (1, 1), 0.8, 0.7)
 
 
 def plate(G, name, w, h, ins, s):

@@ -49,7 +49,7 @@ Each file replaces the arcade's file of the same name; a file the set lacks fall
 
 | Folder | Files |
 |---|---|
-| `graphics/callouts/<set>/` | the callouts (`csh_overkill.png` and the rest, 200x200) and `HITMARKR.png` (40x40) |
+| `graphics/callouts/<set>/` | the callouts (`csh_overkill.png` and the rest, 200x200) |
 | `graphics/comic/<set>/` | the beatdown words, `csh_comic_<word>.png` |
 | `graphics/cshicon/<set>/` | the element icons, `csh_el_<element>.png` and the `H` variant for the hot state |
 | `graphics/panels/<set>/` | `cshcard.png` 256x256 with a 40-pixel nine-slice border, behind the results card; `cshstrip.png` 160x64 with a 20-pixel border, behind the score card and the threat panel |
