@@ -1,0 +1,106 @@
+// Text colors of the themes in this module (theme.roles ink.*). A range runs dark to light across a glyph's
+// luminance.
+// CASTLE: warm white-gold, gold, warm gray and a hot red, over the face's baked dark shadow.
+ATCaText
+{
+	#5A2A04  #FFF6C8
+}
+
+ATCaGold
+{
+	#5A2600  #FFD838
+}
+
+ATCaGray
+{
+	#2A1E16  #CDBFA6
+}
+
+ATCaRed
+{
+	#3A0402  #FF6040
+}
+
+// WASTELAND: a terminal's pale green text and amber, a steel gray and an alert red.
+ATWaText
+{
+	#0A3A20  #B8FFD0
+}
+
+ATWaAmber
+{
+	#4A3000  #FFC860
+}
+
+ATWaSteel
+{
+	#14202C  #8CA4B8
+}
+
+ATWaRed
+{
+	#3A0408  #FF5060
+}
+
+// DECAY: bone, a muted brass, ash and dried blood.
+ATDeBone
+{
+	#2A2018  #EDE3CC
+}
+
+ATDeBrass
+{
+	#3A2A18  #E0C896
+}
+
+ATDeAsh
+{
+	#1A1614  #9C9488
+}
+
+ATDeBlood
+{
+	#2A0604  #C8382A
+}
+
+// GRIMOIRE: bone, gilt, ash and blood, after the PDA's GRIMOIRE.
+CshHxBone
+{
+	#6E5E46  #F4E8CC
+}
+
+CshHxGilt
+{
+	#6A3A10  #F8D27A
+}
+
+CshHxAsh
+{
+	#4E4438  #A89A82
+}
+
+CshHxBlood
+{
+	#5A0C06  #E8583A
+}
+
+// CHARNEL: chalk, bile, slate and gore, after the PDA's CHARNEL.
+CshBlChalk
+{
+	#7E7A72  #ECE8E0
+}
+
+CshBlBile
+{
+	#5C4A10  #E8D466
+}
+
+CshBlSlate
+{
+	#4A4844  #9A968E
+}
+
+CshBlGore
+{
+	#6A0604  #FF4A38
+}

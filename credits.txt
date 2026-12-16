@@ -1,0 +1,15 @@
+Arcade Themes: credits
+
+Typefaces, SIL Open Font License 1.1 (https://openfontlicense.org), fetched from github.com/google/fonts
+by tools/fetch_fonts.py and drawn into this module's own glyphs and callouts:
+	VT323, by Peter Hull (WASTELAND)
+	Barlow Condensed, by Jeremy Tribby (DECAY)
+	Manufacturing Consent, by The Manufacturing Consent Project Authors, and Texturina, by The Texturina
+	Project Authors (GRIMOIRE)
+	Voltaire, by The Voltaire Project Authors (CHARNEL)
+
+CASTLE's lettering is BLOCK, a pixel face drawn for this module (tools/themes/_blockface.py).
+CHARNEL's callouts are the PDA Charnel theme's own pen-drawn capitals (pda_themes/tools/make_fonts.py).
+
+Element icons are drawn from the geometry of Font Awesome 6 Free Solid (fire, snowflake, bolt, biohazard, burst;
+icons CC BY 4.0, https://fontawesome.com).

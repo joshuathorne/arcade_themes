@@ -1,0 +1,7 @@
+version "4.12"
+
+#include "zscript/arcade_themes/castle.zs"
+#include "zscript/arcade_themes/wasteland.zs"
+#include "zscript/arcade_themes/decay.zs"
+#include "zscript/arcade_themes/grimoire.zs"
+#include "zscript/arcade_themes/charnel.zs"
