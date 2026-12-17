@@ -12,7 +12,7 @@ class ArcadeThemes_Charnel : Service
 		if(request == "theme.roles")
 			return "set=bloom|hud=CSHBLOOM|title=hud|ink.white=CshBlChalk|ink.gold=CshBlBile"
 				.. "|ink.gray=CshBlSlate|ink.red=CshBlGore|ring=DC1810,D2BE46,ECE8E0|wash=3A4A10"
-				.. "|bracket=E8D060,C43C2C|panels=1";
+				.. "|bracket=E8D060,C43C2C|panels=1|words=csh_knife:SKEWERED,csh_thrown:TNT";
 		return "";
 	}
 }

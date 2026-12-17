@@ -12,7 +12,7 @@ class ArcadeThemes_Grimoire : Service
 		if(request == "theme.roles")
 			return "set=hexen|hud=CSHHEXEN|title=hud|ink.white=CshHxBone|ink.gold=CshHxGilt"
 				.. "|ink.gray=CshHxAsh|ink.red=CshHxBlood|ring=C82814,E8A840,F2E4C4|wash=601008"
-				.. "|bracket=F8D27A,D2C4AA|panels=1";
+				.. "|bracket=F8D27A,D2C4AA|panels=1|words=csh_knife:CLEAVE,csh_thrown:HURLED";
 		return "";
 	}
 }

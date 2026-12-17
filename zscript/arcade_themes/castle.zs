@@ -14,7 +14,7 @@ class ArcadeThemes_Castle : Service
 		if(request == "theme.roles")
 			return "set=castle|hud=ATCASTLE|title=hud"
 				.. "|ink.white=ATCaText|ink.gold=ATCaGold|ink.gray=ATCaGray|ink.red=ATCaRed"
-				.. "|ring=FF3020,FFC030,FFF0A0|wash=802010|bracket=FFE060,D83A20|panels=1";
+				.. "|ring=FF3020,FFC030,FFF0A0|wash=802010|bracket=FFE060,D83A20|panels=1|words=csh_knife:BLADE";
 		return "";
 	}
 }

@@ -42,6 +42,7 @@ Follows Theme picks the theme whose `theme.skin` names the PDA's current theme, 
 | `wash` | RRGGBB | the full-screen tint during slow motion |
 | `bracket` | `perfect,cancel` as RRGGBB | the brackets round a canceled attack |
 | `panels` | `1` | the set ships the two plates below |
+| `words` | `file:WORD` pairs, comma-separated: `csh_knife:CLEAVE,csh_thrown:HURLED` | the callouts whose art reads another word, by file name without `.png`; the arcade's SKILLS pages name those callouts by it |
 
 ## Art
 
@@ -56,7 +57,7 @@ Each file replaces the arcade's file of the same name; a file the set lacks fall
 
 The face: a FONTDEFS font with glyphs 65 pixels tall, as the arcade's own. Text colors: a TEXTCOLO lump with the four ranges the `ink.*` roles name. Copy this module's `fontdefs.txt` and `textcolo.txt` for the form.
 
-A theme of yours can draw its art any way, under these names. Or write a renderer and let the arcade's tools draw the whole set: `tools/themes/<set>.py` with the hooks `callout`, `comic`, `glyph` (with `FACE` and `SPACE`), `icon`, `hit` and `plate`, documented in `joshs_arcade_doom/tools/theme_plugin.py`. `tools/themes/castle.py` is the example. This module's renderers:
+A theme of yours can draw its art any way, under these names. Or write a renderer and let the arcade's tools draw the whole set: `tools/themes/<set>.py` with the hooks `callout`, `comic`, `glyph` (with `FACE` and `SPACE`), `icon`, `hit` and `plate`, documented in `joshs_arcade_doom/tools/theme_plugin.py`. `tools/themes/castle.py` is the example. A renderer's `WORDS` and its Service's `words` role name the same words; `make_callouts.py` stops when they differ. This module's renderers:
 
 | Renderer | Set | Draws with |
 |---|---|---|
