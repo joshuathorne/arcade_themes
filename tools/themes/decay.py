@@ -21,7 +21,8 @@ TONES = {
     "normal": ((240, 230, 206), (190, 174, 144)),
     "high": ((222, 62, 42), (140, 20, 12)),
 }
-TONE = {"csh_perfect": "high", "csh_glorykill": "high", "csh_sawglorykill": "high", "csh_ripandtear": "high", "csh_newrecord": "high",
+TONE = {"csh_perfect": "high", "csh_glorykill": "high", "csh_sawglorykill": "high", "csh_wallstomp": "high", "csh_kickdown": "high", "csh_supersmash": "high", "csh_supersmash_fire": "high", "csh_supersmash_ice": "high",
+        "csh_supersmash_shock": "high", "csh_supersmash_toxic": "high", "csh_ripandtear": "high", "csh_newrecord": "high",
         "csh_parrykill": "high"}
 HALO = np.array([18, 8, 6], float)
 # The hot tone's dried blood sits on a pale smear of bone, as blood on old paper; dark on dark would vanish.
