@@ -22,7 +22,7 @@ TONES = {
     "normal": (np.array([255, 196, 120], float), np.array([232, 150, 52], float)),
     "high": (np.array([255, 150, 130], float), np.array([226, 52, 40], float)),
 }
-TONE = {"csh_perfect": "high", "csh_glorykill": "high", "csh_sawglorykill": "high", "csh_wallstomp": "high", "csh_kickdown": "high", "csh_supersmash": "high", "csh_supersmash_fire": "high", "csh_supersmash_ice": "high",
+TONE = {"csh_perfect": "high", "csh_glorykill": "high", "csh_execution": "high", "csh_sawglorykill": "high", "csh_wallstomp": "high", "csh_kickdown": "high", "csh_supersmash": "high", "csh_supersmash_fire": "high", "csh_supersmash_ice": "high",
         "csh_supersmash_shock": "high", "csh_supersmash_toxic": "high", "csh_ripandtear": "high", "csh_newrecord": "high",
         "csh_parrykill": "high"}
 EDGE = np.array([4, 10, 22], float)

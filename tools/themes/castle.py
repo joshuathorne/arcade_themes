@@ -22,7 +22,7 @@ TONES = {
     "normal": ((249, 233, 0), (249, 233, 0)),
     "high": ((255, 255, 236), (255, 255, 236)),
 }
-TONE = {"csh_perfect": "high", "csh_glorykill": "high", "csh_sawglorykill": "high", "csh_wallstomp": "high", "csh_kickdown": "high", "csh_supersmash": "high", "csh_supersmash_fire": "high", "csh_supersmash_ice": "high",
+TONE = {"csh_perfect": "high", "csh_glorykill": "high", "csh_execution": "high", "csh_sawglorykill": "high", "csh_wallstomp": "high", "csh_kickdown": "high", "csh_supersmash": "high", "csh_supersmash_fire": "high", "csh_supersmash_ice": "high",
         "csh_supersmash_shock": "high", "csh_supersmash_toxic": "high", "csh_ripandtear": "high", "csh_newrecord": "high",
         "csh_parrykill": "high"}
 EDGE = (74, 22, 6)
