@@ -70,13 +70,13 @@ A theme of yours can draw its art any way, under these names. Or write a rendere
 `_shared.py` fits a word to a band and paints it; `_relief.py` lights height fields from the upper left with the PDA Grimoire and Charnel themes' helpers, which it reads from `pda_themes/tools`. `tools/fetch_fonts.py` downloads every typeface the renderers read into `ARCADE_THEMES_FONTS` (default `E:/tmp/grim/fonts`). Then:
 
 ```
-python make_callouts.py --set castle --root ../arcade_themes
-python make_comic.py    --set castle --root ../arcade_themes
-python make_font.py     --set castle --root ../arcade_themes
-python make_themeart.py --set castle --root ../arcade_themes
+python make_callouts.py --set castle --root ../../arcade_themes
+python make_comic.py    --set castle --root ../../arcade_themes
+python make_font.py     --set castle --root ../../arcade_themes
+python make_themeart.py --set castle --root ../../arcade_themes
 ```
 
-Run them from `joshs_arcade_doom/tools`, with numpy, scipy, Pillow and fontTools. `--set all --root ../arcade_themes` draws every set this module holds.
+Run them from `joshs_arcade_doom/tools`, with numpy, scipy, Pillow and fontTools. `--set all --root ../../arcade_themes` draws every set this module holds.
 
 ## Rules
 
