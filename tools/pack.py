@@ -4,7 +4,7 @@ src = sys.argv[1]
 out = sys.argv[2]
 
 # Source-side only: these never ship.
-SKIP_DIRS = {'.git', 'tools', '__pycache__', '.ruff_cache'}
+SKIP_DIRS = {'.git', '.github', 'tools', '__pycache__', '.ruff_cache'}
 SKIP_FILES = {'.gitignore', '.gitattributes'}
 
 
