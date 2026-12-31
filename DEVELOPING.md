@@ -33,7 +33,7 @@ Follows Theme picks the theme whose `theme.skin` names the PDA's current theme, 
 | Role | Value | What it changes |
 |---|---|---|
 | `set` | a folder name | the art below is read from that folder |
-| `hud` | a FONTDEFS face | the score card, threat panel, results card and every HUD label |
+| `hud` | a FONTDEFS face | the score card, threat panel and every HUD label |
 | `title` | `hud` | the map title in the `hud` face; left out, the title keeps BIGFONT |
 | `ink.white`, `ink.gold`, `ink.gray`, `ink.red` | TEXTCOLO range names | the neutral text colors; colors that carry a meaning (elements, rewards, chain heat) keep theirs |
 | `decode` | `figures` or `type` | titles and results arrive as figures turning into letters, or typed behind a block cursor (the face's `_`) |
@@ -53,7 +53,7 @@ Each file replaces the arcade's file of the same name; a file the set lacks fall
 | `graphics/callouts/<set>/` | the callouts (`csh_overkill.png` and the rest, 200x200) |
 | `graphics/comic/<set>/` | the beatdown words, `csh_comic_<word>.png` |
 | `graphics/cshicon/<set>/` | the element icons, `csh_el_<element>.png` and the `H` variant for the hot state |
-| `graphics/panels/<set>/` | `cshcard.png` 256x256 with a 40-pixel nine-slice border, behind the results card; `cshstrip.png` 160x64 with a 20-pixel border, behind the score card and the threat panel |
+| `graphics/panels/<set>/` | `cshstrip.png` 160x64 with a 20-pixel nine-slice border, behind the score card and the threat panel |
 
 The face: a FONTDEFS font with glyphs 65 pixels tall, as the arcade's own. Text colors: a TEXTCOLO lump with the four ranges the `ink.*` roles name. Copy this module's `fontdefs.txt` and `textcolo.txt` for the form.
 
@@ -88,5 +88,5 @@ Run them from `joshs_arcade_doom/tools`, with numpy, scipy, Pillow and fontTools
 ## Checking a theme
 
 1. Load the arcade and your module, open Screen & Sound -> Arcade Theme: your name is in the list.
-2. Choose it, start a map, shoot something: the callouts, score card and results card wear it.
+2. Choose it, start a map, shoot something: the callouts, score card and threat panel wear it.
 3. Set `csh_theme_choice ""` (Follows Theme) and wear the PDA theme your `theme.skin` names, or start a game your `theme.for` names: the arcade picks it.
